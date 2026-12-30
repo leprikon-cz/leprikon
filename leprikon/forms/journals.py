@@ -4,8 +4,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.forms.models import inlineformset_factory
 from django.utils.timezone import now
-from django.utils.translation import gettext_lazy as _
-from django.utils.translation import ngettext_lazy as ngettext
+from django.utils.translation import gettext_lazy as _, ngettext_lazy as ngettext
 
 from ..models.activities import ActivityModel, RegistrationParticipant
 from ..models.journals import Journal, JournalEntry, JournalLeaderEntry, JournalTime

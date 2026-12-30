@@ -3,12 +3,12 @@
     <div class="box-header">
         <strong>{{ object.full_name }}</strong>
         <small>({{ object.birth_date }})</small>
-        <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:participant_update' object.id %}">
-            <span class="glyphicon glyphicon-edit" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:participant_update' object.id %}">
+            <span class="fa-solid fa-pen-to-square" aria-hidden="true"></span>
             {% trans 'edit' %}
         </a>
-        <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:participant_delete' object.id %}">
-            <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:participant_delete' object.id %}">
+            <span class="fa-solid fa-trash-can" aria-hidden="true"></span>
             {% trans 'delete' %}
         </a>
     </div>

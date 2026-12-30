@@ -28,8 +28,7 @@ from django.utils.functional import cached_property
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
 from django.utils.timezone import now
-from django.utils.translation import gettext_lazy as _
-from django.utils.translation import ngettext
+from django.utils.translation import gettext_lazy as _, ngettext
 from django_pays import payment_url as pays_payment_url
 from django_pays.models import Payment as PaysPayment
 from djangocms_text.fields import HTMLField
@@ -44,10 +43,10 @@ from ..utils import (
     attributes,
     comma_separated,
     currency,
+    lazy_paragraph as paragraph,
     localeconv,
     spayd,
 )
-from ..utils import lazy_paragraph as paragraph
 from ..utils.calendar import (
     SimpleEvent,
     TimeSlot,
@@ -415,7 +414,6 @@ class ActivityGroup(models.Model):
         )
 
 
-
 class Activity(TimesMixin, models.Model):
     PARTICIPANTS = "P"
     GROUPS = "G"
@@ -776,13 +774,11 @@ class Activity(TimesMixin, models.Model):
     def get_available_dates(self) -> set[date]:
         return set(chain.from_iterable(variant.available_dates for variant in self.all_variants))
 
-
     @dataclass
     class Availability:
         date: datetime
         offered: bool
         available: bool
-
 
     @cached_property
     def availabilities(self) -> list[Availability]:
@@ -807,7 +803,8 @@ class Activity(TimesMixin, models.Model):
                     offered=date in offered_dates,
                     # available dates are cached, may contain days that are no longer offered
                     available=date in self.available_dates and date in offered_dates,
-                ) for date in date_range(start_monday, end_sunday)
+                )
+                for date in date_range(start_monday, end_sunday)
             ]
         else:
             return []
@@ -971,7 +968,9 @@ class ActivityVariant(models.Model):
             )
             start_date = self.activity.min_start_date
         if self.activity.max_end_date < end_date:
-            all_day_conflicting_timeslots |= TimeSlots.from_date_range(self.activity.max_end_date + timedelta(days=1), end_date)
+            all_day_conflicting_timeslots |= TimeSlots.from_date_range(
+                self.activity.max_end_date + timedelta(days=1), end_date
+            )
             end_date = self.activity.max_end_date
         # if max_end_date is lower than min_start_date (today)
         if start_date > end_date:
@@ -1047,7 +1046,10 @@ class ActivityVariant(models.Model):
 
     def get_available_timeslots(self, start_date: date, end_date: date) -> TimeSlots:
         return TimeSlots(
-            time_slot for time_slot in get_reverse_time_slots(self.get_conflicting_timeslots(start_date, end_date), start_date, end_date)
+            time_slot
+            for time_slot in get_reverse_time_slots(
+                self.get_conflicting_timeslots(start_date, end_date), start_date, end_date
+            )
             if time_slot.duration >= self.activity.orderable.duration
         )
 

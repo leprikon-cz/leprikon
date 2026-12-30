@@ -284,7 +284,6 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")] if os.path.exists(os.path.
 STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.FileSystemFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
-    "staticfiles_downloader.DownloaderFinder",
 ]
 if not DEBUG:
     STATICFILES_STORAGE = "leprikon.staticfiles.NotStrictManifestStaticFilesStorage"

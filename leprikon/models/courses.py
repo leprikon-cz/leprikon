@@ -1,5 +1,5 @@
 from collections import namedtuple
-from datetime import date, timedelta
+from datetime import timedelta
 from typing import List
 
 from cms.models import CMSPlugin

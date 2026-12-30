@@ -5,15 +5,15 @@
 
 <h1>{% block title %}{% trans 'Log in' %}{% endblock %}</h1>
 
-<div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
-  <div class="panel panel-default">
-    <div class="panel-heading" role="tab" id="headingPassword" data-toggle="collapse" data-parent="#accordion" href="#collapsePassword" aria-expanded="{% if form.used_form == form.email_form %}false{% else %}true{% endif %}" aria-controls="collapsePassword">
-      <h3 class="panel-title">
+<div class="accordion" id="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingPassword">
+      <button class="accordion-button{% if form.used_form == form.email_form %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePassword" aria-expanded="{% if form.used_form == form.email_form %}false{% else %}true{% endif %}" aria-controls="collapsePassword">
         {% trans 'Log in with username and password' %}
-      </h3>
-    </div>
-    <div id="collapsePassword" class="panel-collapse collapse{% if form.used_form != form.email_form %} in{% endif %}" role="tabpanel" aria-labelledby="headingPassword">
-      <div class="panel-body">
+      </button>
+    </h2>
+    <div id="collapsePassword" class="accordion-collapse collapse{% if form.used_form != form.email_form %} show{% endif %}" aria-labelledby="headingPassword" data-bs-parent="#accordion">
+      <div class="accordion-body">
         {% if form.used_form == form.password_form %}
         {% if form.errors %}
           <div class="alert alert-danger" role="alert">{% trans 'Please correct the highlighted errors below.' %}</div>
@@ -28,10 +28,10 @@
           {% endfor %}
           <div class="form-group">
             <button class="btn btn-primary" type="submit">{% trans 'Log in' %}</button>
-            <a class="btn" href="{% url 'leprikon:user_create' %}?{% param_back %}={% url_back %}">
+            <a class="btn btn-outline-secondary" href="{% url 'leprikon:user_create' %}?{% param_back %}={% url_back %}">
               {% trans 'Create account' %}
             </a>
-            <a class="btn" href="{% url 'leprikon:password_reset' %}?{% param_back %}={% url_back %}">
+            <a class="btn btn-outline-secondary" href="{% url 'leprikon:password_reset' %}?{% param_back %}={% url_back %}">
               {% trans 'Reset password' %}
             </a>
           </div>
@@ -41,13 +41,13 @@
         <div class="form-group">
           {% if 'google-oauth2' in backends.not_associated %}
           <a class="btn btn-social btn-google" style="text-align: center; padding-right: 44px" href="{% url 'social:begin' 'google-oauth2' %}?next={% url_back %}">
-            <i class="fa fa-google"></i>
+            <i class="fa-brands fa-google"></i>
             {% trans 'Log in with Google' %}
           </a>
           {% endif %}
           {% if 'facebook' in backends.not_associated %}
           <a class="btn btn-social btn-facebook" style="text-align: center; padding-right: 44px" href="{% url 'social:begin' 'facebook' %}?next={% url_back %}">
-            <i class="fa fa-facebook"></i>
+            <i class="fa-brands fa-facebook"></i>
             {% trans 'Log in with Facebook' %}
           </a>
           {% endif %}
@@ -56,14 +56,14 @@
       </div>
     </div>
   </div>
-  <div class="panel panel-default">
-    <div class="panel-heading" role="tab" id="headingEmail" data-toggle="collapse" data-parent="#accordion" href="#collapseEmail" aria-expanded="{% if form.used_form == form.email_form %}true{% else %}false{% endif %}" aria-controls="collapseEmail">
-      <h3 class="panel-title">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingEmail">
+      <button class="accordion-button{% if form.used_form != form.email_form %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEmail" aria-expanded="{% if form.used_form == form.email_form %}true{% else %}false{% endif %}" aria-controls="collapseEmail">
         {% trans 'Log in with verified e-mail' %}
-      </h3>
-    </div>
-    <div id="collapseEmail" class="panel-collapse collapse{% if form.used_form == form.email_form %} in{% endif %}" role="tabpanel" aria-labelledby="headingEmail">
-      <div class="panel-body">
+      </button>
+    </h2>
+    <div id="collapseEmail" class="accordion-collapse collapse{% if form.used_form == form.email_form %} show{% endif %}" aria-labelledby="headingEmail" data-bs-parent="#accordion">
+      <div class="accordion-body">
         {% if form.used_form == form.email_form %}
         {% if form.errors %}
             <div class="alert alert-danger" role="alert">{% trans 'Please correct the highlighted errors below.' %}</div>
@@ -77,7 +77,7 @@
                 {% include 'leprikon/form_item_fullwidth.html' %}
             {% endfor %}
             <div class="form-group">
-                <button class="btn btn-block btn-primary" type="submit">{% trans 'Log in' %}</button>
+                <button class="btn w-100 btn-primary" type="submit">{% trans 'Log in' %}</button>
             </div>
         </form>
       </div>

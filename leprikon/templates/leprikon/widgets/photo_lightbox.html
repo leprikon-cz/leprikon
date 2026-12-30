@@ -1,0 +1,19 @@
+{% load i18n sekizai_tags static %}
+
+<div class="modal fade" id="photo-lightbox" tabindex="-1" aria-labelledby="photo-lightbox-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="photo-lightbox-title"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="photo-lightbox-image" class="img-fluid" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+{% addtoblock 'js' %}
+<script src="{% static 'leprikon/js/photo_lightbox.js' %}"></script>
+{% endaddtoblock %}

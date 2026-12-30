@@ -156,7 +156,7 @@ function initializeCalendar(
       slotLabelInterval: "1:00",
       slotMinTime: "8:00",
       slotMaxTime: "16:00",
-      themeSystem: "bootstrap",
+      themeSystem: "bootstrap5",
       headerToolbar: {
         left: "title",
         right: "dayGridMonth,timeGridWeek prev,next",

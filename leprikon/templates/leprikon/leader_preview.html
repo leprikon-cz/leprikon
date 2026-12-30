@@ -1,4 +1,4 @@
-{% load i18n leprikon_tags sekizai_tags thumbnail %}
+{% load i18n leprikon_tags thumbnail %}
 
 <div class="box box-leader">
     <div class="box-header">
@@ -7,6 +7,7 @@
 
     <div class="box-content">
         {% if object.photo %}
+        <div class="row">
         <div class="col-sm-9">
         {% endif %}
         {{ object.description | safe }}
@@ -47,23 +48,11 @@
         {% if object.photo %}
         </div>
         <div class="col-sm-3">
-            <a href="{% thumbnail object.photo 1500x1500 %}" data-toggle="lightbox" data-title="{{ object.photo.name }}">
+            <a href="{% thumbnail object.photo 1500x1500 %}" class="photo-lightbox" data-photo-title="{{ object.photo.name }}">
                 <img class="right" alt="{{ object.photo.name }}" src="{% thumbnail object.photo 200x200 %}" />
             </a>
+        </div>
         </div>
         {% endif %}
     </div>
 </div>
-
-{% include 'leprikon/static/ekko-lightbox.html' %}
-
-{% addtoblock 'js' %}
-<script>
-<!--
-$(document).delegate('*[data-toggle="lightbox"]', 'click', function(event) {
-    event.preventDefault();
-    $(this).ekkoLightbox();
-});
--->
-</script>
-{% endaddtoblock %}

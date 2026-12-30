@@ -63,7 +63,7 @@ class SchoolYear(models.Model):
 
     def get_start_date(self) -> date:
         return date(self.year, 9, 1)
-    
+
     def get_end_date(self) -> date:
         return date(self.year + 1, 6, 30)
 

@@ -2,7 +2,7 @@
 {% load i18n leprikon_tags sekizai_tags static %}
 
 {% block content %}
-<div class="hidden-print">
+<div class="d-print-none">
 {{ block.super }}
 </div>
 
@@ -23,7 +23,7 @@
     </tr>
     {% for report in reports %}
     {% if report.registration_statuses %}
-    <tr id="report-{{ report.orderable.id }}" class="clickable" data-toggle="collapse" data-target=".{{ report.orderable.id }}-collapsed">
+    <tr id="report-{{ report.orderable.id }}" class="clickable" data-bs-toggle="collapse" data-bs-target=".{{ report.orderable.id }}-collapsed">
     {% else %}
     <tr id="report-{{ report.orderable.id }}">
     {% endif %}
@@ -46,7 +46,7 @@
         </td>
     </tr>
     {% for rs in report.registration_statuses %}
-    <tr class="collapse out {{ report.orderable.id }}-collapsed">
+    <tr class="collapse {{ report.orderable.id }}-collapsed">
         <th class="right" colspan="3">
             <a href="{{ rs.registration.get_changelist_url }}">
                 {{ rs.registration }}
@@ -110,7 +110,9 @@
 <script type="text/javascript">
 
 $(document).ready(function(){
-    $('[data-toggle="tooltip"]').tooltip();
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el) {
+        new bootstrap.Tooltip(el);
+    });
 });
 
 </script>

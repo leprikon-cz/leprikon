@@ -4,13 +4,13 @@
     <div class="box-header">
         <strong>{{ object }}</strong>
         {% if request.user.is_staff or request.leader in object.all_leaders %}
-        <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:journal_update' object.id %}">
-            <span class="glyphicon glyphicon-edit" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:journal_update' object.id %}">
+            <span class="fa-solid fa-pen-to-square" aria-hidden="true"></span>
             {% trans 'edit' %}
         </a>
         {% if not object.all_journal_entries %}
-        <a class="btn btn-default btn-xs" href="{% url_with_back 'leprikon:journal_delete' object.id %}">
-            <span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url_with_back 'leprikon:journal_delete' object.id %}">
+            <span class="fa-solid fa-trash-can" aria-hidden="true"></span>
             {% trans 'delete' %}
         </a>
         {% endif %}
@@ -35,11 +35,11 @@
 
         {% if request.user.is_staff or request.leader in object.all_leaders %}
         <div class="btn-group">
-            <a class="btn btn-sm btn-default" href="{% url_with_back 'leprikon:journal' object.id %}">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url_with_back 'leprikon:journal' object.id %}">
                 {% trans 'journal' %}
             </a>
             <a class="btn btn-sm btn-primary" href="{% url_with_back 'leprikon:journalentry_create' object.id %}">
-                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                <span class="fa-solid fa-plus" aria-hidden="true"></span>
                 {% trans 'add journal entry' %}
             </a>
         </div>

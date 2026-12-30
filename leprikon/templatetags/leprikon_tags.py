@@ -154,7 +154,10 @@ def registration_links(context, activity: Activity):
 @register.inclusion_tag("leprikon/schoolyear_form.html", takes_context=True)
 def school_year_form(context):
     context = context.__copy__()
-    context["school_year_form"] = SchoolYearForm(context.get("request"))
+    form = SchoolYearForm(context.get("request"))
+    context["school_year_form"] = form
+    context["school_year"] = getattr(context.get("request"), "school_year", None)
+    context["school_years"] = form.fields["school_year"].queryset
     return context
 
 

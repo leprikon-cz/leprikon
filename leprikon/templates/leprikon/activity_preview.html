@@ -1,4 +1,4 @@
-{% load i18n leprikon_tags sekizai_tags thumbnail %}
+{% load i18n leprikon_tags thumbnail %}
 
 <div class="box box-{{ object.activity_type.model }} box-{{ object.activity_type.slug }}">
     <div class="box-header">
@@ -10,8 +10,8 @@
         {% endfor %}
         {% if object.price_text %}<small>{{ object.price_text }}</small>{% endif %}
         {% if request.user.is_staff or request.leader in object.all_leaders %}
-        <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:activity_update' object.activity_type.slug object.id %}">
-            <span class="glyphicon glyphicon-edit" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:activity_update' object.activity_type.slug object.id %}">
+            <span class="fa-solid fa-pen-to-square" aria-hidden="true"></span>
             {% trans 'edit' %}
         </a>
         {% endif %}
@@ -19,7 +19,7 @@
 
     <div class="box-content">
         {% if object.photo %}
-        <a href="{% thumbnail object.photo 1500x1500 %}" data-toggle="lightbox" data-title="{{ object.photo.name }}">
+        <a href="{% thumbnail object.photo 1500x1500 %}" class="photo-lightbox" data-photo-title="{{ object.photo.name }}">
             <img class="right" alt="{{ object.photo.name }}" src="{% thumbnail object.photo 200x200 %}" />
         </a>
         {% endif %}
@@ -97,27 +97,14 @@
 
         {% if request.user.is_staff or request.leader in object.all_leaders %}
         <div class="btn-group">
-            <a class="btn btn-sm btn-default" href="{% url_with_back 'leprikon:activity_registrations' object.activity_type.slug object.id %}">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url_with_back 'leprikon:activity_registrations' object.activity_type.slug object.id %}">
                 {% trans 'registrations' %}
                 ({{ object.approved_registrations_count }}{% if object.unapproved_registrations_count %} + {{ object.unapproved_registrations_count }}{% endif %})
             </a>
-            <a class="btn btn-sm btn-default" href="{% url 'leprikon:activity_journals' object.activity_type.slug object.id %}">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'leprikon:activity_journals' object.activity_type.slug object.id %}">
                 {% trans 'journals' %}
             </a>
         </div>
         {% endif %}
     </div>
 </div>
-
-{% include 'leprikon/static/ekko-lightbox.html' %}
-
-{% addtoblock 'js' %}
-<script>
-<!--
-$(document).delegate('*[data-toggle="lightbox"]', 'click', function(event) {
-    event.preventDefault();
-    $(this).ekkoLightbox();
-});
--->
-</script>
-{% endaddtoblock %}

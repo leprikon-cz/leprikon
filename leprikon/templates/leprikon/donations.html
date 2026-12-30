@@ -18,8 +18,8 @@
         <td>{{ donation.organization }}</td>
         <td>{{ donation.amount | currency }}</td>
         <td>
-            <a class="btn btn-primary btn-xs" href="{{ donation.get_absolute_url }}">
-                <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+            <a class="btn btn-primary btn-sm" href="{{ donation.get_absolute_url }}">
+                <span class="fa-solid fa-download" aria-hidden="true"></span>
                 {% trans 'download' %}
             </a>
         </td>

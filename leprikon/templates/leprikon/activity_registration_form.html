@@ -19,9 +19,9 @@
 
     {% if form.instance.activity.orderable %}
         <h3>{% trans 'Choose event date' %}</h3>
-        <div class="form-group required">
+        <div class="form-group row required">
             <div id='event-time-calendar'></div>
-            <label class="control-label col-md-3">
+            <label class="col-form-label col-md-3">
                 {% trans 'Selected event time' %}
             </label>
             <div class="col-md-9{% if form.start_date.errors or form.start_time.errors %} alert alert-danger{% endif %}">
@@ -218,11 +218,11 @@
     {% endfor %}
 
     <!-- SUBMIT -->
-    <div class="form-group">
-        <div class="col-md-9 col-md-offset-3">
+    <div class="form-group row">
+        <div class="col-md-9 offset-md-3">
             <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
             {% if back_url %}
-            <a class="btn btn-default" href="{{ back_url }}">{{ back_label }}</a>
+            <a class="btn btn-outline-secondary" href="{{ back_url }}">{{ back_label }}</a>
             {% endif %}
         </div>
     </div>
@@ -230,6 +230,7 @@
 
 {% addtoblock 'css' %}
 {{ form.media.css }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
 <style>
     /* hide backround events in the time grid view */
     .fc-timegrid-bg-harness .fc-event.fc-bg-event { display: none; }
@@ -241,6 +242,7 @@
 {% if form.instance.activity.orderable %}
 <!-- TODO: use some variable -->
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/bootstrap5@6.1.17/index.global.min.js"></script>
 <script src="{% static 'leprikon/js/calendar.js' %}"></script>
 <script>
     {% if form.start_date.value and form.start_time.value %}

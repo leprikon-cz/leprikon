@@ -1,11 +1,11 @@
 {% load i18n leprikon_tags %}
 
 {% for reg in registrations %}
-<a class="btn btn-default btn-xs" href="{% url 'leprikon:registration_list' %}#{{ reg.slug }}">{% trans 'registration' %}: {{ reg }}</a><br/>
+<a class="btn btn-outline-secondary btn-sm" href="{% url 'leprikon:registration_list' %}#{{ reg.slug }}">{% trans 'registration' %}: {{ reg }}</a><br/>
 {% endfor %}
 
 
-<a href="{{ registration_url }}" id="activity-{{ activity.id }}-registration-link" class="btn btn-primary btn-xs{% if not registration_allowed %} hidden{% endif %}">
+<a href="{{ registration_url }}" id="activity-{{ activity.id }}-registration-link" class="btn btn-primary btn-sm{% if not registration_allowed %} hidden{% endif %}">
     {% trans 'fill in the registration form' %}
 </a>
 <span id="activity-{{ activity.id }}-registration-message">{{ registration_message }}</span>

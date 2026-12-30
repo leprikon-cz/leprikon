@@ -7,20 +7,23 @@
             <div class="modal-body">
                 {% for message in messages %}
                 <div class="alert alert-{% if message.level_tag == 'error' %}danger{% else %}{{ message.level_tag }}{% endif %}" role="alert">
-                    <span class="glyphicon glyphicon-{% if message.level_tag == 'error' %}exclamation{% else %}{{ message.level_tag }}{% endif %}-sign" aria-hidden="true"></span>
+                    {% if message.level_tag == 'error' %}<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    {% elif message.level_tag == 'success' %}<i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    {% elif message.level_tag == 'warning' %}<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    {% else %}<i class="fa-solid fa-circle-info" aria-hidden="true"></i>{% endif %}
                     {{ message }}
                 </div>
                 {% endfor %}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-success" data-dismiss="modal">{% trans 'OK' %}</button>
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">{% trans 'OK' %}</button>
             </div>
         </div>
     </div>
 </div>
 <script type="text/javascript">
-    $('#messages').modal({
+    new bootstrap.Modal(document.getElementById('messages'), {
         backdrop: 'static',
-    });
+    }).show();
 </script>
 {% endif %}

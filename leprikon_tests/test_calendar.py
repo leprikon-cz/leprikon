@@ -21,7 +21,14 @@ from leprikon.utils.calendar import (
 @pytest.mark.parametrize(
     "batch_size, expected_result",
     [
-        (7, [(date(2026, 1, 1), date(2026, 1, 7)), (date(2026, 1, 8), date(2026, 1, 14)), (date(2026, 1, 15), date(2026, 1, 15))]),
+        (
+            7,
+            [
+                (date(2026, 1, 1), date(2026, 1, 7)),
+                (date(2026, 1, 8), date(2026, 1, 14)),
+                (date(2026, 1, 15), date(2026, 1, 15)),
+            ],
+        ),
         (10, [(date(2026, 1, 1), date(2026, 1, 10)), (date(2026, 1, 11), date(2026, 1, 15))]),
         (20, [(date(2026, 1, 1), date(2026, 1, 15))]),
     ],

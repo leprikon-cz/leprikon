@@ -1,3 +1,4 @@
+from django.forms.widgets import CheckboxInput, CheckboxSelectMultiple, RadioSelect, Select
 from djangocms_text.widgets import TextEditorWidget
 
 
@@ -8,13 +9,19 @@ class FormMixin(object):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for f in self.fields:
-            # add form-control to classes
-            classes = set(self.fields[f].widget.attrs.get("class", "").split())
-            classes.add("form-control")
-            self.fields[f].widget.attrs["class"] = " ".join(classes)
+            widget = self.fields[f].widget
+            # add form-control/form-select to classes
+            classes = set(widget.attrs.get("class", "").split())
+            if isinstance(widget, (CheckboxInput, RadioSelect, CheckboxSelectMultiple)):
+                pass
+            elif isinstance(widget, Select):
+                classes.add("form-select")
+            else:
+                classes.add("form-control")
+            widget.attrs["class"] = " ".join(classes)
             # add data-type
-            if "data-type" not in self.fields[f].widget.attrs:
-                self.fields[f].widget.attrs["data-type"] = self.fields[f].__class__.__name__
+            if "data-type" not in widget.attrs:
+                widget.attrs["data-type"] = self.fields[f].__class__.__name__
             # prevent built-in HTML5 validation on hidden textarea field
             field = self.fields[f]
             if isinstance(field.widget, TextEditorWidget):

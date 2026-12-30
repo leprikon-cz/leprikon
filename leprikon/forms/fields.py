@@ -1,6 +1,6 @@
+import re
 from collections import namedtuple
 from datetime import timedelta
-import re
 
 from django import forms
 from django.forms.fields import MultiValueField
@@ -78,6 +78,7 @@ class DurationField(forms.Field):
     """
     Custom duration field that accepts (days )?HH:MM format and converts to timedelta.
     """
+
     default_error_messages = {  # noqa: RUF012
         "invalid": _("Enter a valid duration (HH:MM)."),
         "overflow": _("The number of days must be between {min_days} and {max_days}."),

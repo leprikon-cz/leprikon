@@ -9,18 +9,18 @@
 
 {% for report in reports %}
 
-<h2 class="clickable" data-toggle="collapse" id="report-title-{{ forloop.counter }}" data-target="#report-form-{{ forloop.counter }}">
+<h2 class="clickable" data-bs-toggle="collapse" id="report-title-{{ forloop.counter }}" data-bs-target="#report-form-{{ forloop.counter }}">
     {{ report.title }}
 </h2>
 
-<div class="collapse out" id="report-form-{{ forloop.counter }}">
+<div class="collapse" id="report-form-{{ forloop.counter }}">
     {{ report.instructions | safe }}
 
     <form action="{{ report.url }}" method="post" class="form-horizontal">
         {% csrf_token %}
         {% for ro in report.form.readonly_fields %}
-        <div class="form-group">
-            <label class="control-label col-md-3">{{ ro.label }}:</label>
+        <div class="form-group row">
+            <label class="col-form-label col-md-3">{{ ro.label }}:</label>
             <div class="col-md-9">
                 <div class="form-control">{{ ro.value }}</div>
             </div>
@@ -32,8 +32,8 @@
         {% endfor %}
 
         <!-- SUBMIT -->
-        <div class="form-group">
-            <div class="col-md-9 col-md-offset-3">
+        <div class="form-group row">
+            <div class="col-md-9 offset-md-3">
                 <button class="btn btn-primary" type="submit">{% trans 'Show' %}</button>
             </div>
         </div>

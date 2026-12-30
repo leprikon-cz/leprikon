@@ -3,15 +3,15 @@
     <div class="box-header">
         <strong>{% if reg.canceled %}<s>{% endif %}{{ reg.activity.name }}{% if reg.canceled %}</s>{% endif %}</strong>
         <small>({% trans 'registration number' %}: {{ reg.variable_symbol }})</small>
-        <a class="btn btn-primary btn-xs" href="{{ reg.get_absolute_url }}" name="{{ reg.slug }}">
-            <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-sm" href="{{ reg.get_absolute_url }}" name="{{ reg.slug }}">
+            <span class="fa-solid fa-download" aria-hidden="true"></span>
             {% trans 'download' %}
         </a>
         {% if not reg.canceled and not reg.cancelation_requested %}
-        <a class="btn btn-primary btn-xs"
+        <a class="btn btn-primary btn-sm"
             href="{% url_with_back 'leprikon:registration_cancel' reg.id %}"
             title="{% trans 'cancel registration' %}">
-            <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+            <span class="fa-solid fa-xmark" aria-hidden="true"></span>
             {% trans 'cancel' %}
         </a>
         {% endif %}

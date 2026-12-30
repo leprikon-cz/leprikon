@@ -1,22 +1,30 @@
-{% load leprikon_tags sekizai_tags static %}
-<form action="{% url 'leprikon:school_year' %}" method="post" class="form-horizontal" id="id_school_year_form">
+{% load i18n leprikon_tags sekizai_tags %}
+<form action="{% url 'leprikon:school_year' %}" method="post" id="id_school_year_form">
     {% csrf_token %}
     <input type="hidden" name="{% param_back %}" value="{% current_url %}"/>
-    {{ school_year_form.school_year }}
+    <input type="hidden" name="school_year" id="id_school_year" value="{{ school_year.pk }}"/>
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="school_year_menu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            {{ school_year }}
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="{% trans 'School year menu' %}">
+            {% for year in school_years %}
+            <li>
+                <a class="dropdown-item{% if year.pk == school_year.pk %} active{% endif %}" href="#" data-value="{{ year.pk }}">{{ year }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
 </form>
 
-{% include 'leprikon/static/bootstrap-multiselect.html' %}
-
 {% addtoblock 'js' %}
-<script type="text/javascript">
-$(document).ready(function() {
-    $('#id_school_year').multiselect({
-        numberDisplayed: 1,
-        onChange: function(element, checked) {
-            $('#id_school_year_form').submit();
-        },
+<script>
+document.querySelectorAll('#id_school_year_form .dropdown-item').forEach(function (item) {
+    item.addEventListener('click', function (event) {
+        event.preventDefault();
+        document.getElementById('id_school_year').value = item.dataset.value;
+        document.getElementById('id_school_year_form').submit();
     });
 });
 </script>
 {% endaddtoblock %}
-

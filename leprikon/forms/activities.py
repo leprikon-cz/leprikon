@@ -1,6 +1,6 @@
-from datetime import date, datetime
+from datetime import datetime
 from json import dumps
-from typing import Any, Iterable
+from typing import Any
 
 from django import forms
 from django.contrib.auth import get_user_model
@@ -202,22 +202,10 @@ class ActivityFilterForm(FormMixin, forms.Form):
         qs = qs.distinct()
         if self.cleaned_data.get("available_from"):
             available_from = self.cleaned_data["available_from"]
-            qs = [
-                activity for activity in qs
-                if any(
-                    d >= available_from
-                    for d in activity.available_dates
-                )
-            ]
+            qs = [activity for activity in qs if any(d >= available_from for d in activity.available_dates)]
         if self.cleaned_data.get("available_to"):
             available_to = self.cleaned_data["available_to"]
-            qs = [
-                activity for activity in qs
-                if any(
-                    d <= available_to
-                    for d in activity.available_dates
-                )
-            ]
+            qs = [activity for activity in qs if any(d <= available_to for d in activity.available_dates)]
         return qs
 
 

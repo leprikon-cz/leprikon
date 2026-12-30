@@ -27,8 +27,8 @@
         <td>{{ sub_payment.registration }}</td>
         <td class="right">{{ sub_payment.real_amount | currency }}</td>
         <td>
-            <a class="btn btn-primary btn-xs" href="{{ sub_payment.get_absolute_url }}">
-                <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+            <a class="btn btn-primary btn-sm" href="{{ sub_payment.get_absolute_url }}">
+                <span class="fa-solid fa-download" aria-hidden="true"></span>
                 {% trans 'download' %}
             </a>
         </td>

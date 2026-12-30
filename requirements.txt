@@ -519,8 +519,6 @@ django-redis==5.4.0 ; python_version >= "3.12" and python_version < "4.0" \
 django-sekizai==4.1.0 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:2aca36cbae0b5c0cefed9565416ec442335767fb3145bff11e58622fc653cdad \
     --hash=sha256:aa12e66ba0335fbe726b7d74cf4e8716b89a0be99a1304a9b9e8b191229e2e4a
-django-staticfiles-downloader==1.1.1 ; python_version >= "3.12" and python_version < "4.0" \
-    --hash=sha256:c4e004ecee90eff82e8034ac1eeec954d95446c9b99b5b68b4f14f5c09991842
 django-treebeard==4.7.1 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:846e462904b437155f76e04907ba4e48480716855f88b898df4122bdcfbd6e98 \
     --hash=sha256:995c7120153ab999898fe3043bbdcd8a0fc77cc106eb94de7350e9d02c885135

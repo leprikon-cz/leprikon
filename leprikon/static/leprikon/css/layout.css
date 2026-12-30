@@ -112,7 +112,7 @@ h2 {
     font-size: 22px;
 }
 
-form .panel,
+form .card,
 form .alert {
     margin-bottom: 0;
 }
@@ -125,7 +125,7 @@ form .alert {
     font-size: 20px;
 }
 
-.alert .close {
+.alert .btn-close {
     top: 0;
     right: 0;
 }
@@ -147,33 +147,32 @@ img.right {
     margin-bottom: 15px;
 }
 
+.form-group {
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .form-horizontal .col-form-label {
+        text-align: right;
+    }
+}
+
 .form-group label {
     font-weight: normal;
 }
 
-.form-group.required > .control-label {
+.form-group.required > label {
     font-weight: bold;
     padding-right: 10px;
     position: relative;
 }
 
-.form-group.required > .control-label:after {
+.form-group.required > label:after {
     color:red;
     content:"*";
     position: absolute;
     top: 10px;
     right: 0px;
-}
-
-input.form-control[type="checkbox"] {
-    width: unset;
-}
-
-.checkbox input.form-control[type="checkbox"] {
-    height: unset;
-    position: relative;
-    display: unset;
-    margin-left: unset;
 }
 
 /* do not show radio inputs in multiselect */
@@ -198,7 +197,7 @@ input.form-control[type="checkbox"] {
     border-bottom-left-radius: 0;
 }
 
-[data-toggle="collapse"],
+[data-bs-toggle="collapse"],
 .clickable {
     cursor: pointer;
 }
@@ -228,6 +227,8 @@ input.form-control[type="checkbox"] {
   display: inline-block;
   text-align: left;
   vertical-align: middle;
+  width: 100%;
+  max-width: var(--bs-modal-width, none);
 }
 
 tr.message.notread {
@@ -295,3 +296,24 @@ td.message-subject a {
         margin: 5mm 0;
     }
 }
+
+/* Glyphicons -> Font Awesome 6 shim for bootstrap-datetimepicker,
+   which still generates glyphicon-* markup internally. */
+.glyphicon {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-block;
+    text-align: center;
+}
+
+.glyphicon-calendar:before { content: "\f133"; }
+.glyphicon-chevron-down:before { content: "\f078"; }
+.glyphicon-chevron-left:before { content: "\f053"; }
+.glyphicon-chevron-right:before { content: "\f054"; }
+.glyphicon-chevron-up:before { content: "\f077"; }
+.glyphicon-remove:before { content: "\f00d"; }
+.glyphicon-screenshot:before { content: "\f030"; }
+.glyphicon-time:before { content: "\f017"; }
+.glyphicon-trash:before { content: "\f1f8"; }

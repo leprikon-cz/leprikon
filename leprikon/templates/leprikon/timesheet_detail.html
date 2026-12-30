@@ -7,13 +7,13 @@
 
 {% if not object.submitted %}
 <div class="right">
-    <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:timesheetentry_create' %}">
-        <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+    <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:timesheetentry_create' %}">
+        <span class="fa-solid fa-plus" aria-hidden="true"></span>
         {% trans 'add entry' %}
     </a>
 
-    <a class="btn btn-primary btn-xs" href="{% url_with_back 'leprikon:timesheet_submit' object.id %}">
-        <span class="glyphicon glyphicon-send" aria-hidden="true"></span>
+    <a class="btn btn-primary btn-sm" href="{% url_with_back 'leprikon:timesheet_submit' object.id %}">
+        <span class="fa-solid fa-paper-plane" aria-hidden="true"></span>
         {% trans 'submit' %}
     </a>
 </div>
@@ -38,13 +38,13 @@
             <td>{{ entry.group.name }}</td>
             <td>{{ entry.description | safe }}</td>
             <td>
-                <a class="btn btn-primary btn-xs" href="{{ entry.get_edit_url }}?{% param_back %}={% current_url %}">
-                    <span class="glyphicon glyphicon-edit" aria-hidden="true"></span>
+                <a class="btn btn-primary btn-sm" href="{{ entry.get_edit_url }}?{% param_back %}={% current_url %}">
+                    <span class="fa-solid fa-pen-to-square" aria-hidden="true"></span>
                     {% trans 'edit' %}
                 </a>
                 {% if not timesheet.submitted %}
-                <a class="btn btn-warning btn-xs" href="{{ entry.get_delete_url }}?{% param_back %}={% current_url %}">
-                    <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                <a class="btn btn-warning btn-sm" href="{{ entry.get_delete_url }}?{% param_back %}={% current_url %}">
+                    <span class="fa-solid fa-xmark" aria-hidden="true"></span>
                     {% trans 'delete' %}
                 </a>
                 {% endif %}

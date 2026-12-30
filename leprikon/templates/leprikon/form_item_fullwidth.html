@@ -1,5 +1,5 @@
 <div class="form-group {{ item.css_classes }}">
-    <label for="{{ item.id_for_label }}" class="control-label">
+    <label for="{{ item.id_for_label }}" class="form-label">
         {{ item.label }}
     </label>
     {{ item }}
@@ -8,6 +8,6 @@
     {% endfor %}
 
     {% if item.help_text %}
-        <span class="help-block">{{ item.help_text | safe }}</span>
+        <span class="form-text">{{ item.help_text | safe }}</span>
     {% endif %}
 </div>
