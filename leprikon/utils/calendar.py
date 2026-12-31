@@ -105,7 +105,7 @@ class DaysOfWeek(list[DayOfWeek]):
                 sequence.append(day.label)
             if (not available or day == DayOfWeek.SUNDAY) and sequence:
                 if len(sequence) == 1:
-                    parts.append(sequence[0])
+                    parts.append(str(sequence[0]))
                 else:
                     parts.append(f"{sequence[0]} - {sequence[-1]}")
                 sequence = []

@@ -19,6 +19,8 @@ skip_glob = "*migrations*"
 
 [tool.mypy]
 ignore_missing_imports = true
+# report errors only in the paths given on the command line (see tox.ini)
+follow_imports = "silent"
 disallow_untyped_defs = false
 check_untyped_defs = true
 plugins = ["mypy_django_plugin.main"]
@@ -90,6 +92,8 @@ gunicorn = "*"
 icalendar = "*"
 importlib-resources = "*"
 ipython = "*"
+# Django 3.2 imports cgi, which was removed in Python 3.13
+legacy-cgi = {version = "*", python = ">=3.13"}
 lxml = "*"
 mysqlclient = "*"
 psycopg2-binary = "*"
