@@ -7,9 +7,9 @@ asgiref==3.14.0 ; python_version >= "3.12" and python_version < "4.0" \
 asttokens==3.0.2 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:3ecdbd8f2cc195f53ccada3a613538bb5f9ef6f6869129f13e03c30a677b8fe2 \
     --hash=sha256:9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933
-attrs==26.1.0 ; python_version >= "3.12" and python_version < "4.0" \
-    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309 \
-    --hash=sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32
+attrs==26.2.0 ; python_version >= "3.12" and python_version < "4.0" \
+    --hash=sha256:6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2 \
+    --hash=sha256:8ce5fc34601b12750c76ec11f80e940ae90a292b2f881d7f20a2a5a7a6a5f410
 brotli==1.2.1 ; python_version >= "3.12" and python_version < "4.0" and platform_python_implementation == "CPython" \
     --hash=sha256:0023348c448140a6ea71615eba331835c971d38ae8acf8a89b4e963b1f38f131 \
     --hash=sha256:00a50d063aae2e69c2eb28818ccf6dc3e51f2ea5b74e3c2082a47943ee23f399 \
@@ -1493,9 +1493,9 @@ pyexcel-webio==0.1.4 ; python_version >= "3.12" and python_version < "4.0" \
 pyexcel-xlsxw==0.6.1 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:599c757ffda4d233ef3a9c9b1f8acecb325d11a8a788e39a64e52ca82d504cce \
     --hash=sha256:ead6c1680f15099076d9686aff8c0821920b7e46a338fa5df7c4ad2442254e62
-pyexcel==0.7.11 ; python_version >= "3.12" and python_version < "4.0" \
-    --hash=sha256:5510415c041c4503dfd750803b676f20555038a2107287e9558f4faab9adc1a3 \
-    --hash=sha256:674ba56d5a0ed033b60fab60af6bea3908af0becd63969336fd8bd6cc509f0c1
+pyexcel==0.7.12 ; python_version >= "3.12" and python_version < "4.0" \
+    --hash=sha256:038266734857095c95000e93910594c0b8f9c39c0cfc305448ed00b056937767 \
+    --hash=sha256:fb03203de95db9952633c77efdd9e65a4497dde27aa5bde008e4908d3f3b9cec
 pygments==2.21.1 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6 \
     --hash=sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d
@@ -1812,9 +1812,9 @@ whoosh==2.7.4 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:7ca5633dbfa9e0e0fa400d3151a8a0c4bec53bd2ecedc0a67705b17565c31a83 \
     --hash=sha256:aa39c3c3426e3fd107dcb4bde64ca1e276a65a889d9085a6e4b54ba82420a852 \
     --hash=sha256:e0857375f63e9041e03fedd5b7541f97cf78917ac1b6b06c1fcc9b45375dda69
-xlsxwriter==3.3.7 ; python_version >= "3.12" and python_version < "4.0" \
-    --hash=sha256:2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e \
-    --hash=sha256:84de3a3305e003b4d5a8dfaa48af9b62dc0f3c8a216bda967d032e9e6ec738ae
+xlsxwriter==3.3.8 ; python_version >= "3.12" and python_version < "4.0" \
+    --hash=sha256:a34a7924a26d8c302d3a05f6324e18c76ff65f7b47efd7d0af585b786b79c007 \
+    --hash=sha256:a7c8cf88c9037346e01d669fafed2af75b9def42d562b51cefa58eff39921475
 zopfli==0.4.3 ; python_version >= "3.12" and python_version < "4.0" \
     --hash=sha256:0087c9a6f0c8a052be0f6d1a9bb71b6caffdd3e10201d6d6166e28d482cebe6d \
     --hash=sha256:47604eee5c6704bdf0e94d8391fe3b74ddb2abd84128fbcfdc3ee0fc265feaef \

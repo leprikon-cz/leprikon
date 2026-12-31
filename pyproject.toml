@@ -124,6 +124,9 @@ pytest-django = "*"
 mypy = "*"
 django-stubs = "*"
 poetry-plugin-export = "*"
+tox = "*"
+# provides the --current-env option used in CI
+tox-current-env = "*"
 types-python-dateutil = "*"
 
 [tool.poetry.scripts]

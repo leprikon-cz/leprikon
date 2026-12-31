@@ -133,14 +133,14 @@ test = ["astroid (>=2,<5)", "pytest (<9.0)", "pytest-cov", "pytest-xdist"]
 
 [[package]]
 name = "attrs"
-version = "26.1.0"
+version = "26.2.0"
 description = "Classes Without Boilerplate"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"},
-    {file = "attrs-26.1.0.tar.gz", hash = "sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"},
+    {file = "attrs-26.2.0-py3-none-any.whl", hash = "sha256:8ce5fc34601b12750c76ec11f80e940ae90a292b2f881d7f20a2a5a7a6a5f410"},
+    {file = "attrs-26.2.0.tar.gz", hash = "sha256:6e19876ece1d8bd5020d0b66478b4142e1e24ba33a98e56124f3fec104b5fcb2"},
 ]
 
 [[package]]
@@ -547,6 +547,18 @@ filecache = ["filelock (>=3.8.0)"]
 redis = ["redis (>=2.10.5)"]
 
 [[package]]
+name = "cachetools"
+version = "8.0.5"
+description = "Extensible memoizing collections and decorators"
+optional = false
+python-versions = ">=3.11"
+groups = ["dev"]
+files = [
+    {file = "cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6"},
+    {file = "cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"},
+]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 description = "Python package for providing Mozilla's CA Bundle."
@@ -893,7 +905,7 @@ files = [
     {file = "colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
     {file = "colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"},
 ]
-markers = {main = "sys_platform == \"win32\"", dev = "sys_platform == \"win32\" or os_name == \"nt\""}
+markers = {main = "sys_platform == \"win32\""}
 
 [[package]]
 name = "crashtest"
@@ -3944,14 +3956,14 @@ test = ["pillow (>=12.1.0)", "pytest", "pytest-cov", "ruff"]
 
 [[package]]
 name = "pyexcel"
-version = "0.7.11"
+version = "0.7.12"
 description = "A wrapper library that provides one API to read, manipulate and writedata in different excel formats"
 optional = false
 python-versions = ">=3.6"
 groups = ["main"]
 files = [
-    {file = "pyexcel-0.7.11-py2.py3-none-any.whl", hash = "sha256:5510415c041c4503dfd750803b676f20555038a2107287e9558f4faab9adc1a3"},
-    {file = "pyexcel-0.7.11.tar.gz", hash = "sha256:674ba56d5a0ed033b60fab60af6bea3908af0becd63969336fd8bd6cc509f0c1"},
+    {file = "pyexcel-0.7.12-py2.py3-none-any.whl", hash = "sha256:038266734857095c95000e93910594c0b8f9c39c0cfc305448ed00b056937767"},
+    {file = "pyexcel-0.7.12.tar.gz", hash = "sha256:fb03203de95db9952633c77efdd9e65a4497dde27aa5bde008e4908d3f3b9cec"},
 ]
 
 [package.dependencies]
@@ -4110,6 +4122,21 @@ files = [
 [package.extras]
 doc = ["furo", "sphinx"]
 test = ["pytest", "ruff"]
+
+[[package]]
+name = "pyproject-api"
+version = "1.14.2"
+description = "API to interact with the python pyproject.toml based projects"
+optional = false
+python-versions = ">=3.11"
+groups = ["dev"]
+files = [
+    {file = "pyproject_api-1.14.2-py3-none-any.whl", hash = "sha256:f7d49ed7cf3ad66c11e1ad329ffedcdbbb19e602d85add8f8b87b231d8df70c2"},
+    {file = "pyproject_api-1.14.2.tar.gz", hash = "sha256:ca518ea59b8640691cda7dbb5ece3f3006c784a468640fc1bfa8cb18c8d9f9b3"},
+]
+
+[package.dependencies]
+packaging = ">=26.3"
 
 [[package]]
 name = "pyproject-hooks"
@@ -5009,6 +5036,18 @@ doc = ["sphinx", "sphinx_rtd_theme"]
 test = ["pytest", "ruff"]
 
 [[package]]
+name = "tomli-w"
+version = "1.2.0"
+description = "A lil' TOML writer"
+optional = false
+python-versions = ">=3.9"
+groups = ["dev"]
+files = [
+    {file = "tomli_w-1.2.0-py3-none-any.whl", hash = "sha256:188306098d013b691fcadc011abd66727d3c414c571bb01b1a174ba8c983cf90"},
+    {file = "tomli_w-1.2.0.tar.gz", hash = "sha256:2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021"},
+]
+
+[[package]]
 name = "tomlkit"
 version = "0.15.3"
 description = "Style preserving TOML library"
@@ -5019,6 +5058,53 @@ files = [
     {file = "tomlkit-0.15.3-py3-none-any.whl", hash = "sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"},
     {file = "tomlkit-0.15.3.tar.gz", hash = "sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"},
 ]
+
+[[package]]
+name = "tox"
+version = "4.71.1"
+description = "tox is a generic virtualenv management and test command line tool"
+optional = false
+python-versions = ">=3.11"
+groups = ["dev"]
+files = [
+    {file = "tox-4.71.1-py3-none-any.whl", hash = "sha256:ccbd0364b379f04d1c81fc28946fc6ef4f4753469822cdcd062d36a0f4c0a96f"},
+    {file = "tox-4.71.1.tar.gz", hash = "sha256:edb1f1c35f37ad6a8e67d3ce0cf9c06d176da33bf1b6e1f1751e502b8e2a6d20"},
+]
+
+[package.dependencies]
+cachetools = ">=7.0.3"
+colorama = ">=0.4.6"
+filelock = ">=3.25"
+packaging = ">=26"
+platformdirs = ">=4.9.4"
+pluggy = ">=1.6"
+pyproject-api = ">=1.12"
+python-discovery = ">=1.9"
+tomli-w = ">=1.2"
+typing-extensions = {version = ">=4.15", markers = "python_version < \"3.13\""}
+virtualenv = ">=21.1"
+
+[package.extras]
+completion = ["argcomplete (>=3.6.3)"]
+testing = ["devpi-process (>=1.1.1)", "pytest (>=9.0.2)", "pytest-mock (>=3.15.1)"]
+
+[[package]]
+name = "tox-current-env"
+version = "0.0.17"
+description = "Use current environment instead of virtualenv for tox testenvs"
+optional = false
+python-versions = ">=3.6"
+groups = ["dev"]
+files = [
+    {file = "tox_current_env-0.0.17-py3-none-any.whl", hash = "sha256:3fe0500665971240b254253aed335bff172fcb841c37190e8358be800ae0db98"},
+    {file = "tox_current_env-0.0.17.tar.gz", hash = "sha256:97d99d041d71e3b1831b6713db74ea24ac6e5bfa18eb481598b81d624cad16d2"},
+]
+
+[package.dependencies]
+tox = ">=3.28"
+
+[package.extras]
+tests = ["packaging", "pytest", "pytest-xdist"]
 
 [[package]]
 name = "traitlets"
@@ -5350,14 +5436,14 @@ test = ["pytest"]
 
 [[package]]
 name = "xlsxwriter"
-version = "3.3.7"
+version = "3.3.8"
 description = "A Python module for creating Excel XLSX files."
 optional = false
 python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "xlsxwriter-3.3.7-py3-none-any.whl", hash = "sha256:84de3a3305e003b4d5a8dfaa48af9b62dc0f3c8a216bda967d032e9e6ec738ae"},
-    {file = "xlsxwriter-3.3.7.tar.gz", hash = "sha256:2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e"},
+    {file = "xlsxwriter-3.3.8-py3-none-any.whl", hash = "sha256:a7c8cf88c9037346e01d669fafed2af75b9def42d562b51cefa58eff39921475"},
+    {file = "xlsxwriter-3.3.8.tar.gz", hash = "sha256:a34a7924a26d8c302d3a05f6324e18c76ff65f7b47efd7d0af585b786b79c007"},
 ]
 
 [[package]]
@@ -5389,4 +5475,4 @@ test = ["pytest"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "8566653af5248a88b531cc9bec46eb967603fab603aeb1159c98e9debb55664a"
+content-hash = "e31f2afddd04b82cb65fc968ec7ce8f2c4898fe96db5239307919e57e89ec81e"
